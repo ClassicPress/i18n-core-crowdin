@@ -3,7 +3,10 @@
 # Build the language pack zip for every locale, then update
 # translations-hr.json and translations.json.
 #
-# Usage: bin/build_all.sh CP_VERSION (for example 2.8.0)
+# Usage: bin/build_all.sh CP_MINOR_VERSION (for example 2.8)
+#
+# Core asks the API for translations by major and minor version only,
+# for example core/2.8/translations.json. The packages use the same path.
 
 set -e
 
@@ -15,7 +18,7 @@ MIN_JSON="$REPO_DIR/translations.json"
 PACKAGE_BASE_URL="https://api-v1.classicpress.net/translations/core"
 
 __main() {
-	CP_VERSION="$1"
+	CP_MINOR_VERSION="$1"
 	__check_arguments
 	__find_locales
 	__remove_old_zips
@@ -24,10 +27,10 @@ __main() {
 	__write_min_json
 }
 
-# Stop unless a version like 2.8.0 is given
+# Stop unless a version like 2.8 is given
 __check_arguments() {
-	if ! [[ "$CP_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-		echo "Usage: $0 CP_VERSION (for example 2.8.0)" >&2
+	if ! [[ "$CP_MINOR_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
+		echo "Usage: $0 CP_MINOR_VERSION (for example 2.8)" >&2
 		exit 1
 	fi
 }
@@ -66,7 +69,7 @@ __update_hr_json() {
 		fi
 
 		updated="$(__latest_po_date "$locale")"
-		package="$PACKAGE_BASE_URL/$CP_VERSION/$locale.zip"
+		package="$PACKAGE_BASE_URL/$CP_MINOR_VERSION/$locale.zip"
 
 		jq --tab \
 			--arg locale "$locale" \

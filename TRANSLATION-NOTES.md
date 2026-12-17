@@ -60,9 +60,3 @@ the only input, for example `2.8.2`:
 - `build_zip.sh` leaves a working folder if it fails. A second run then
   fails on `mkdir`.
 - `build_all.sh` needs `jq` and WP-CLI.
-
-## Draft message to mattyrob
-> Hi Matt. I want to automate the translation packs, so they rebuild on
-> every release. How do the zips and `translations.json` get to
-> `api-v1.classicpress.net` today? Could they live in `ClassicPress-APIs`,
-> so a publish is a PR?

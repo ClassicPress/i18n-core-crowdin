@@ -29,11 +29,14 @@ Resolve or delete this file before the branch goes upstream.
   added no text. New text shows in English until the packs are rebuilt.
 
 ## Target flow
-For every release, patch releases too:
-1. release-builder runs `create_pot.sh` for the new version and opens a PR
-   with the new `.pot` files on this repo.
+For every release (patch, minor or major), with the release version as
+the only input, for example `2.8.2`:
+1. release-builder runs `create_pot.sh 2.8.2` and opens a PR with the new
+   `.pot` files on this repo.
 2. Volunteers translate (human, days).
-3. One command (`bin/build_all.sh`) builds all zips and the menu.
+3. `bin/build_all.sh 2.8.2` builds all zips and the menu. It checks that
+   the `2.8.2+dev` tag exists and that this branch has the 2.8 text. It
+   uses `2.8` in the package URLs.
 4. The same command publishes the zips and the menu.
 5. Step 3 and step 4 run on every release and again later, for example on
    a schedule, to pick up the translations that come in after a release.
@@ -50,6 +53,8 @@ For every release, patch releases too:
   with no GitHub Actions.
 
 ## Known limits
+- A new minor or major version (for example 2.9) needs a new `v2.9`
+  branch and a Crowdin setup for it. A person does this one time.
 - A new language needs a manual entry in `translations-hr.json` (names,
   ISO codes, `strings`). The script skips it and prints a warning.
 - `build_zip.sh` leaves a working folder if it fails. A second run then

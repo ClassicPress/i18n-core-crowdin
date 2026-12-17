@@ -3,10 +3,12 @@
 # Build the language pack zip for every locale, then update
 # translations-hr.json and translations.json.
 #
-# Usage: bin/build_all.sh CP_MINOR_VERSION (for example 2.8)
+# Usage: bin/build_all.sh CP_VERSION (the release, for example 2.8.2)
 #
+# Use the same version for every release: patch, minor or major.
 # Core asks the API for translations by major and minor version only,
-# for example core/2.8/translations.json. The packages use the same path.
+# for example core/2.8/translations.json. The packages use the same path,
+# so all 2.8.x releases share the 2.8 packages.
 
 set -e
 
@@ -16,10 +18,14 @@ ZIPS_DIR="$REPO_DIR/zips"
 HR_JSON="$REPO_DIR/translations-hr.json"
 MIN_JSON="$REPO_DIR/translations.json"
 PACKAGE_BASE_URL="https://api-v1.classicpress.net/translations/core"
+CORE_REPO_URL="https://github.com/ClassicPress/ClassicPress.git"
 
 __main() {
-	CP_MINOR_VERSION="$1"
+	CP_VERSION="$1"
 	__check_arguments
+	__check_release_tag
+	__find_minor_version
+	__check_pot_version
 	__find_locales
 	__remove_old_zips
 	__build_zips
@@ -27,10 +33,33 @@ __main() {
 	__write_min_json
 }
 
-# Stop unless a version like 2.8 is given
+# Stop unless a version like 2.8.2 is given
 __check_arguments() {
-	if ! [[ "$CP_MINOR_VERSION" =~ ^[0-9]+\.[0-9]+$ ]]; then
-		echo "Usage: $0 CP_MINOR_VERSION (for example 2.8)" >&2
+	if ! [[ "$CP_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+		echo "Usage: $0 CP_VERSION (for example 2.8.2)" >&2
+		exit 1
+	fi
+}
+
+# Stop unless the release exists. Releases are tagged <version>+dev.
+__check_release_tag() {
+	if ! git ls-remote --exit-code --tags "$CORE_REPO_URL" "refs/tags/$CP_VERSION+dev" > /dev/null; then
+		echo "Tag '$CP_VERSION+dev' does not exist in $CORE_REPO_URL" >&2
+		exit 1
+	fi
+}
+
+# 2.8.2 becomes 2.8
+__find_minor_version() {
+	CP_MINOR_VERSION="${CP_VERSION%.*}"
+	echo "Building packages for $CP_MINOR_VERSION (release $CP_VERSION)"
+}
+
+# Stop if this branch has the text of a different minor version.
+# en_US.pot has a line like "Project-Id-Version: ClassicPress 2.8.0".
+__check_pot_version() {
+	if ! grep -q "Project-Id-Version: ClassicPress $CP_MINOR_VERSION\." "$REPO_DIR/en_US.pot"; then
+		echo "en_US.pot is not for ClassicPress $CP_MINOR_VERSION. Use the v$CP_MINOR_VERSION branch." >&2
 		exit 1
 	fi
 }

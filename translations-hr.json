@@ -1,6 +1,308 @@
 {
 	"translations": [
 		{
+			"language": "ar_AR",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/ar_AR.zip",
+			"english_name": "Arabic",
+			"native_name": "العربية",
+			"iso": [
+				"ar-ar",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "cs_CZ",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/cs_CZ.zip",
+			"english_name": "Czech",
+			"native_name": "Čeština",
+			"iso": [
+				"cs-cz",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "de_DE",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/de_DE.zip",
+			"english_name": "German",
+			"native_name": "Deutsch",
+			"iso": [
+				"de-de",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "en_GB",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/en_GB.zip",
+			"english_name": "English (British)",
+			"native_name": "English (British)",
+			"iso": [
+				"en-gb",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "es_ES",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/es_ES.zip",
+			"english_name": "Spanish",
+			"native_name": "Español",
+			"iso": [
+				"es-es",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:51",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "fr_FR",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/fr_FR.zip",
+			"english_name": "French",
+			"native_name": "Français",
+			"iso": [
+				"fr-fr",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:51",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "he_IL",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/he_IL.zip",
+			"english_name": "Hebrew",
+			"native_name": "עִבְרִית",
+			"iso": [
+				"he-il",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "id_ID",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/id_ID.zip",
+			"english_name": "Indonesian",
+			"native_name": "Bahasa Indonesia",
+			"iso": [
+				"id-id",
+				null,
+				null
+			],
+			"updated": "2026-11-19 18:56",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "it_IT",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/it_IT.zip",
+			"english_name": "Italian",
+			"native_name": "Italiano",
+			"iso": [
+				"it-it",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "ja_JP",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/ja_JP.zip",
+			"english_name": "Japanese",
+			"native_name": "日本語",
+			"iso": [
+				"ja-jp",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "km_KH",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/km_KH.zip",
+			"english_name": "Khmer",
+			"native_name": "ភាសាខ្មែរ",
+			"iso": [
+				"km-kh",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "nl_NL",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/nl_NL.zip",
+			"english_name": "Dutch",
+			"native_name": "Nederlands",
+			"iso": [
+				"nl-nl",
+				null,
+				null
+			],
+			"updated": "2026-11-24 01:51",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "pl_PL",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/pl_PL.zip",
+			"english_name": "Polish",
+			"native_name": "Polski",
+			"iso": [
+				"pl-pl",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:51",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "pt_BR",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/pt_BR.zip",
+			"english_name": "Portuguese (Brazil)",
+			"native_name": "Português do Brasil",
+			"iso": [
+				"pt-br",
+				null,
+				null
+			],
+			"updated": "2026-11-27 18:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "pt_PT",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/pt_PT.zip",
+			"english_name": "Portuguese (Portugal)",
+			"native_name": "Português",
+			"iso": [
+				"pt-pt",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "ru_RU",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/ru_RU.zip",
+			"english_name": "Russian",
+			"native_name": "Русский",
+			"iso": [
+				"ru-ru",
+				null,
+				null
+			],
+			"updated": "2026-11-19 18:56",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "sv_SE",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/sv_SE.zip",
+			"english_name": "Swedish",
+			"native_name": "Svenska",
+			"iso": [
+				"sv-se",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "tr_TR",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/tr_TR.zip",
+			"english_name": "Turkish",
+			"native_name": "Türkçe",
+			"iso": [
+				"tr-tr",
+				null,
+				null
+			],
+			"updated": "2026-11-19 18:56",
+			"strings": {
+				"continue": "Continue"
+			}
+		},
+		{
+			"language": "zh_CN",
+			"version": "1.0.0",
+			"package": "https://api-v1.classicpress.net/translations/core/2.8/zh_CN.zip",
+			"english_name": "Chinese Simplified",
+			"native_name": "简体中文",
+			"iso": [
+				"zh-cn",
+				null,
+				null
+			],
+			"updated": "2026-11-20 00:52",
+			"strings": {
+				"continue": "Continue"
+			}
 		}
 	]
 }

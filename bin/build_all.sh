@@ -12,6 +12,15 @@
 
 set -e
 
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+	SED_COMMAND="sed"
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+	SED_COMMAND="gsed"
+else
+	echo "Sorry, this script hasn't been tested on your OS platform"
+	exit 1
+fi
+
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 TRANSLATIONS_DIR="$REPO_DIR/translations"
 ZIPS_DIR="$REPO_DIR/zips"
@@ -112,12 +121,14 @@ __update_hr_json() {
 			'(.translations[] | select(.language == $locale)) |= (.updated = $updated | .package = $package)' \
 			"$HR_JSON" > "$HR_JSON.tmp"
 		mv "$HR_JSON.tmp" "$HR_JSON"
+		$SED_COMMAND -i 's#/#\\/#g' "$HR_JSON"
 	done
 }
 
 # translations.json is the minified copy of translations-hr.json
 __write_min_json() {
 	jq -c . "$HR_JSON" > "$MIN_JSON"
+	$SED_COMMAND -i 's#/#\\/#g' "$MIN_JSON"
 	echo "Updated translations-hr.json and translations.json"
 }
 

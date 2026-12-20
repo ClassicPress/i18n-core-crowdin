@@ -76,9 +76,14 @@ __find_locales() {
 	echo "Found ${#LOCALES[@]} locales: ${LOCALES[*]}"
 }
 
-# build_zip.sh adds files to an existing zip, so start with no zips
+# build_zip.sh adds files to an existing zip, so start with no zips.
+# A failed build_zip.sh leaves its work folder, for example translations/de_DE/,
+# and the next run fails on mkdir. Remove those folders too.
 __remove_old_zips() {
 	rm -rf "$ZIPS_DIR"
+	for locale in "${LOCALES[@]}"; do
+		rm -rf "$TRANSLATIONS_DIR/$locale"
+	done
 }
 
 __build_zips() {
